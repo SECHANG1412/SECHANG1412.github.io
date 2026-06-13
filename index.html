@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Git 소개, 설치 방법, 주요 사용법을 한눈에 배울 수 있는 가이드">
+  <title>Git 가이드 — 시작부터 실전까지</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-elevated: #161b22;
+      --bg-code: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #f78166;
+      --accent-soft: rgba(247, 129, 102, 0.15);
+      --green: #3fb950;
+      --blue: #58a6ff;
+      --purple: #bc8cff;
+      --radius: 12px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      --font-sans: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "D2Coding", monospace;
+      --nav-width: 260px;
+      --content-max: 820px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: calc(var(--content-max) + var(--nav-width) + 80px);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent), #ff9a76);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: calc(var(--content-max) + var(--nav-width) + 80px);
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+      display: grid;
+      grid-template-columns: var(--nav-width) 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sidebar nav */
+    .sidebar {
+      position: sticky;
+      top: 88px;
+    }
+
+    .sidebar nav {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 0;
+    }
+
+    .sidebar nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar nav li a {
+      display: block;
+      padding: 8px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .sidebar nav li a:hover,
+    .sidebar nav li a.active {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sidebar-label {
+      padding: 4px 20px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 48px;
+      padding: 40px 36px;
+      background: linear-gradient(135deg, rgba(247, 129, 102, 0.12) 0%, rgba(88, 166, 255, 0.08) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      right: -10%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(247, 129, 102, 0.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    main section {
+      margin-bottom: 56px;
+    }
+
+    main section h2 {
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    main section > p.lead {
+      color: var(--text-muted);
+      margin: 16px 0 24px;
+      font-size: 1.02rem;
+    }
+
+    main h3 {
+      font-size: 1.15rem;
+      margin: 28px 0 12px;
+      color: var(--purple);
+    }
+
+    main h4 {
+      font-size: 1rem;
+      margin: 20px 0 8px;
+      color: var(--text);
+    }
+
+    p, ul, ol {
+      margin: 0 0 16px;
+    }
+
+    ul, ol {
+      padding-left: 1.4em;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(247, 129, 102, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Install tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 0;
+    }
+
+    .tab-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-code);
+      color: var(--text);
+      border-bottom-color: var(--bg-code);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 0 var(--radius) var(--radius) var(--radius);
+      padding: 20px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Code blocks */
+    .code-block {
+      position: relative;
+      margin: 16px 0;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .copy-btn.copied {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: var(--font-mono);
+    }
+
+    p code, li code, td code {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .comment { color: #8b949e; }
+    .cmd { color: var(--green); }
+    .flag { color: var(--blue); }
+    .str { color: #ffa657; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Workflow diagram */
+    .workflow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 24px 0;
+      padding: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .workflow-step {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .workflow-arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    /* Callout */
+    .callout {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      margin: 20px 0;
+      border-left: 4px solid;
+      font-size: 0.95rem;
+    }
+
+    .callout-tip {
+      background: rgba(63, 185, 80, 0.08);
+      border-color: var(--green);
+    }
+
+    .callout-warn {
+      background: rgba(247, 129, 102, 0.08);
+      border-color: var(--accent);
+    }
+
+    .callout-info {
+      background: rgba(88, 166, 255, 0.08);
+      border-color: var(--blue);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: calc(var(--content-max) + var(--nav-width) + 80px);
+      margin: 0 auto;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(13, 17, 23, 0.97);
+        z-index: 90;
+        padding: 24px;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero {
+        padding: 28px 24px;
+      }
+
+      .workflow {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .workflow-arrow {
+        text-align: center;
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon" aria-hidden="true">⎇</span>
+        Git 가이드
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="목차 열기">목차</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="페이지 목차">
+        <div class="sidebar-label">목차</div>
+        <ul>
+          <li><a href="#intro">Git이란?</a></li>
+          <li><a href="#why-git">왜 Git을 쓸까?</a></li>
+          <li><a href="#install">설치 방법</a></li>
+          <li><a href="#setup">초기 설정</a></li>
+          <li><a href="#basic">기본 사용법</a></li>
+          <li><a href="#workflow">작업 흐름</a></li>
+          <li><a href="#branch">브랜치</a></li>
+          <li><a href="#remote">원격 저장소</a></li>
+          <li><a href="#commands">명령어 치트시트</a></li>
+          <li><a href="#tips">실전 팁</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <h1>Git, 처음부터 실전까지</h1>
+        <p>분산 버전 관리 시스템 Git의 개념부터 설치, 일상적인 사용법까지 한 페이지에서 배워보세요.</p>
+        <div class="hero-tags">
+          <span class="tag">버전 관리</span>
+          <span class="tag">GitHub Pages</span>
+          <span class="tag">협업</span>
+          <span class="tag">초보자 친화</span>
+        </div>
+      </div>
+
+      <!-- Git 소개 -->
+      <section id="intro">
+        <h2>Git이란?</h2>
+        <p class="lead">
+          Git은 소스 코드의 변경 이력을 추적하고, 여러 사람이 동시에 작업할 수 있게 해 주는
+          <strong>분산 버전 관리 시스템(DVCS)</strong>입니다. 2005년 리누스 토르발스(Linus Torvalds)가
+          Linux 커널 개발을 위해 만들었으며, 오늘날 전 세계 개발자들이 가장 많이 사용하는 도구입니다.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">📸</div>
+            <h4>스냅샷</h4>
+            <p>파일 전체가 아닌 변경 내용을 기록해 효율적으로 이력을 관리합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">🌐</div>
+            <h4>분산형</h4>
+            <p>각 개발자 PC에 전체 저장소 복사본이 있어 오프라인에서도 작업할 수 있습니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">🔀</div>
+            <h4>브랜치</h4>
+            <p>가볍고 빠른 브랜치로 기능 개발·버그 수정을 안전하게 분리합니다.</p>
+          </div>
+        </div>
+
+        <h3>핵심 개념</h3>
+        <ul>
+          <li><strong>저장소(Repository)</strong> — 프로젝트와 그 변경 이력이 담긴 폴더</li>
+          <li><strong>커밋(Commit)</strong> — 특정 시점의 변경 내용을 기록한 스냅샷</li>
+          <li><strong>브랜치(Branch)</strong> — 독립적인 작업 줄기</li>
+          <li><strong>원격(Remote)</strong> — GitHub 등 서버에 있는 저장소</li>
+          <li><strong>스테이징(Staging)</strong> — 다음 커밋에 포함할 변경을 고르는 영역</li>
+        </ul>
+      </section>
+
+      <!-- 왜 Git -->
+      <section id="why-git">
+        <h2>왜 Git을 쓸까?</h2>
+        <p class="lead">파일 이름 뒤에 <code>_v2_final</code>을 붙이는 방식은 협업과 이력 추적에 한계가 있습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>기능</th>
+                <th>설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>변경 이력 추적</td>
+                <td>누가, 언제, 무엇을 바꿨는지 기록하고 이전 상태로 되돌릴 수 있습니다.</td>
+              </tr>
+              <tr>
+                <td>협업</td>
+                <td>여러 사람이 같은 프로젝트에서 충돌을 해결하며 함께 개발합니다.</td>
+              </tr>
+              <tr>
+                <td>실험적 개발</td>
+                <td>브랜치로 새 기능을 시험하고, 문제가 없을 때만 병합합니다.</td>
+              </tr>
+              <tr>
+                <td>백업 &amp; 공유</td>
+                <td>GitHub, GitLab 등 원격 저장소에 올려 코드를 안전하게 보관·공유합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 설치 -->
+      <section id="install">
+        <h2>설치 방법</h2>
+        <p class="lead">운영체제별로 Git을 설치한 뒤, 터미널에서 버전을 확인하세요.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>설치 확인</span>
+            <button class="copy-btn" data-copy="git --version">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> <span class="flag">--version</span></code></pre>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="windows" role="tab" aria-selected="true">Windows</button>
+          <button class="tab-btn" data-tab="macos" role="tab" aria-selected="false">macOS</button>
+          <button class="tab-btn" data-tab="linux" role="tab" aria-selected="false">Linux</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-windows" role="tabpanel">
+          <h4>방법 1: 공식 설치 프로그램 (권장)</h4>
+          <ol>
+            <li><a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a> 에서 설치 파일을 다운로드합니다.</li>
+            <li>설치 마법사에서 기본 옵션을 그대로 사용해도 대부분의 경우 문제없습니다.</li>
+            <li>설치 후 <strong>Git Bash</strong> 또는 <strong>PowerShell</strong>을 열고 <code>git --version</code>을 실행합니다.</li>
+          </ol>
+
+          <h4>방법 2: winget</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span>PowerShell</span>
+              <button class="copy-btn" data-copy="winget install --id Git.Git -e --source winget">복사</button>
+            </div>
+            <pre><code><span class="cmd">winget</span> install <span class="flag">--id</span> Git.Git <span class="flag">-e</span> <span class="flag">--source</span> winget</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-macos" role="tabpanel">
+          <h4>방법 1: Xcode Command Line Tools</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span>터미널</span>
+              <button class="copy-btn" data-copy="xcode-select --install">복사</button>
+            </div>
+            <pre><code><span class="cmd">xcode-select</span> <span class="flag">--install</span></code></pre>
+          </div>
+
+          <h4>방법 2: Homebrew</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span>터미널</span>
+              <button class="copy-btn" data-copy="brew install git">복사</button>
+            </div>
+            <pre><code><span class="cmd">brew</span> install git</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-linux" role="tabpanel">
+          <h4>Debian / Ubuntu</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span>apt</span>
+              <button class="copy-btn" data-copy="sudo apt update && sudo apt install git">복사</button>
+            </div>
+            <pre><code><span class="cmd">sudo</span> apt update <span class="flag">&amp;&amp;</span> <span class="cmd">sudo</span> apt install git</code></pre>
+          </div>
+
+          <h4>Fedora</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span>dnf</span>
+              <button class="copy-btn" data-copy="sudo dnf install git">복사</button>
+            </div>
+            <pre><code><span class="cmd">sudo</span> dnf install git</code></pre>
+          </div>
+
+          <h4>Arch Linux</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span>pacman</span>
+              <button class="copy-btn" data-copy="sudo pacman -S git">복사</button>
+            </div>
+            <pre><code><span class="cmd">sudo</span> pacman <span class="flag">-S</span> git</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 초기 설정 -->
+      <section id="setup">
+        <h2>초기 설정</h2>
+        <p class="lead">Git을 처음 설치했다면 사용자 이름과 이메일을 등록하세요. 커밋 기록에 표시됩니다.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>전역 설정</span>
+            <button class="copy-btn" data-copy="git config --global user.name &quot;홍길동&quot;&#10;git config --global user.email &quot;hong@example.com&quot;">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> config <span class="flag">--global</span> user.name <span class="str">"홍길동"</span>
+<span class="cmd">git</span> config <span class="flag">--global</span> user.email <span class="str">"hong@example.com"</span></code></pre>
+        </div>
+
+        <div class="callout callout-tip">
+          <strong>팁</strong>
+          GitHub 계정 이메일을 사용하면 GitHub 프로필과 커밋이 연결됩니다. 설정은 <code>git config --list</code>로 확인할 수 있습니다.
+        </div>
+
+        <h3>기본 에디터 설정 (선택)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>VS Code를 기본 에디터로</span>
+            <button class="copy-btn" data-copy="git config --global core.editor &quot;code --wait&quot;">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> config <span class="flag">--global</span> core.editor <span class="str">"code --wait"</span></code></pre>
+        </div>
+      </section>
+
+      <!-- 기본 사용법 -->
+      <section id="basic">
+        <h2>기본 사용법</h2>
+        <p class="lead">새 프로젝트를 시작하거나, 기존 저장소를 복제하는 두 가지 경로가 있습니다.</p>
+
+        <h3>새 저장소 만들기</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>로컬 저장소 초기화</span>
+            <button class="copy-btn" data-copy="mkdir my-project&#10;cd my-project&#10;git init">복사</button>
+          </div>
+          <pre><code><span class="cmd">mkdir</span> my-project
+<span class="cmd">cd</span> my-project
+<span class="cmd">git</span> init</code></pre>
+        </div>
+
+        <h3>기존 저장소 복제하기</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>clone</span>
+            <button class="copy-btn" data-copy="git clone https://github.com/username/repository.git">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> clone <span class="str">https://github.com/username/repository.git</span></code></pre>
+        </div>
+
+        <h3>파일 추가 &amp; 커밋</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>변경 사항 기록</span>
+            <button class="copy-btn" data-copy="git status          # 현재 상태 확인&#10;git add .             # 모든 변경 스테이징&#10;git add filename.txt  # 특정 파일만&#10;git commit -m &quot;첫 번째 커밋&quot;">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> status          <span class="comment"># 현재 상태 확인</span>
+<span class="cmd">git</span> add .             <span class="comment"># 모든 변경 스테이징</span>
+<span class="cmd">git</span> add filename.txt  <span class="comment"># 특정 파일만</span>
+<span class="cmd">git</span> commit <span class="flag">-m</span> <span class="str">"첫 번째 커밋"</span></code></pre>
+        </div>
+
+        <h3>상태 확인 &amp; 이력 보기</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>log &amp; diff</span>
+            <button class="copy-btn" data-copy="git log --oneline   # 간략한 커밋 이력&#10;git diff            # 스테이징 전 변경 내용&#10;git diff --staged   # 스테이징된 변경 내용">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> log <span class="flag">--oneline</span>   <span class="comment"># 간략한 커밋 이력</span>
+<span class="cmd">git</span> diff            <span class="comment"># 스테이징 전 변경 내용</span>
+<span class="cmd">git</span> diff <span class="flag">--staged</span>   <span class="comment"># 스테이징된 변경 내용</span></code></pre>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>.gitignore</strong>
+          빌드 결과물, 환경 변수 파일(<code>.env</code>) 등 버전 관리에서 제외할 파일 목록을 프로젝트 루트의 <code>.gitignore</code> 파일에 작성하세요.
+        </div>
+      </section>
+
+      <!-- 작업 흐름 -->
+      <section id="workflow">
+        <h2>작업 흐름</h2>
+        <p class="lead">Git에서 가장 자주 반복하는 세 단계입니다.</p>
+
+        <div class="workflow" aria-label="Git 작업 흐름">
+          <span class="workflow-step">작업 디렉터리</span>
+          <span class="workflow-arrow" aria-hidden="true">→</span>
+          <span class="workflow-step">git add</span>
+          <span class="workflow-arrow" aria-hidden="true">→</span>
+          <span class="workflow-step">스테이징 영역</span>
+          <span class="workflow-arrow" aria-hidden="true">→</span>
+          <span class="workflow-step">git commit</span>
+          <span class="workflow-arrow" aria-hidden="true">→</span>
+          <span class="workflow-step">로컬 저장소</span>
+        </div>
+
+        <h3>원격 저장소와 함께 쓰는 흐름</h3>
+        <div class="workflow" aria-label="원격 저장소 작업 흐름">
+          <span class="workflow-step">git pull</span>
+          <span class="workflow-arrow" aria-hidden="true">→</span>
+          <span class="workflow-step">작업 &amp; commit</span>
+          <span class="workflow-arrow" aria-hidden="true">→</span>
+          <span class="workflow-step">git push</span>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>주의</strong>
+          push하기 전에 <code>git pull</code>로 원격 변경 사항을 먼저 받아 충돌을 줄이세요.
+        </div>
+      </section>
+
+      <!-- 브랜치 -->
+      <section id="branch">
+        <h2>브랜치</h2>
+        <p class="lead">브랜치는 독립적인 개발 공간입니다. 기능별·버그별로 나눠 작업하고 완료 후 병합합니다.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>브랜치 기본</span>
+            <button class="copy-btn" data-copy="git branch                  # 브랜치 목록&#10;git branch feature/login    # 새 브랜치 생성&#10;git checkout feature/login  # 브랜치 전환&#10;git switch -c feature/login # 생성 + 전환 (Git 2.23+)">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> branch                  <span class="comment"># 브랜치 목록</span>
+<span class="cmd">git</span> branch feature/login    <span class="comment"># 새 브랜치 생성</span>
+<span class="cmd">git</span> checkout feature/login  <span class="comment"># 브랜치 전환</span>
+<span class="cmd">git</span> switch <span class="flag">-c</span> feature/login <span class="comment"># 생성 + 전환 (Git 2.23+)</span></code></pre>
+        </div>
+
+        <h3>병합 (Merge)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>main에 feature 브랜치 병합</span>
+            <button class="copy-btn" data-copy="git switch main&#10;git merge feature/login">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> switch main
+<span class="cmd">git</span> merge feature/login</code></pre>
+        </div>
+
+        <p>같은 파일의 같은 부분을 동시에 수정하면 <strong>충돌(conflict)</strong>이 발생합니다. Git이 표시한 충돌 구간을 직접 수정한 뒤 <code>git add</code>와 <code>git commit</code>으로 해결을 완료하세요.</p>
+      </section>
+
+      <!-- 원격 저장소 -->
+      <section id="remote">
+        <h2>원격 저장소</h2>
+        <p class="lead">GitHub, GitLab 등의 원격 저장소와 연결해 코드를 공유하고 백업합니다.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>원격 연결</span>
+            <button class="copy-btn" data-copy="git remote add origin https://github.com/username/repo.git&#10;git remote -v              # 원격 목록 확인&#10;git push -u origin main    # 최초 push (-u로 upstream 설정)">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> remote add origin <span class="str">https://github.com/username/repo.git</span>
+<span class="cmd">git</span> remote <span class="flag">-v</span>              <span class="comment"># 원격 목록 확인</span>
+<span class="cmd">git</span> push <span class="flag">-u</span> origin main    <span class="comment"># 최초 push (-u로 upstream 설정)</span></code></pre>
+        </div>
+
+        <h3>자주 쓰는 원격 명령</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>pull &amp; fetch</span>
+            <button class="copy-btn" data-copy="git pull origin main     # fetch + merge&#10;git fetch origin           # 원격 정보만 가져오기&#10;git push origin main       # 로컬 커밋 업로드">복사</button>
+          </div>
+          <pre><code><span class="cmd">git</span> pull origin main     <span class="comment"># fetch + merge</span>
+<span class="cmd">git</span> fetch origin           <span class="comment"># 원격 정보만 가져오기</span>
+<span class="cmd">git</span> push origin main       <span class="comment"># 로컬 커밋 업로드</span></code></pre>
+        </div>
+
+        <div class="callout callout-tip">
+          <strong>GitHub Pages</strong>
+          이 저장소(<code>username.github.io</code>)의 <code>main</code> 브랜치 루트에 <code>index.html</code>을 두면 자동으로 웹사이트가 배포됩니다.
+        </div>
+      </section>
+
+      <!-- 치트시트 -->
+      <section id="commands">
+        <h2>명령어 치트시트</h2>
+        <p class="lead">자주 쓰는 Git 명령어를 한눈에 정리했습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>명령어</th>
+                <th>설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>git init</code></td><td>현재 폴더를 Git 저장소로 초기화</td></tr>
+              <tr><td><code>git clone &lt;url&gt;</code></td><td>원격 저장소를 로컬에 복제</td></tr>
+              <tr><td><code>git status</code></td><td>작업 트리·스테이징 상태 확인</td></tr>
+              <tr><td><code>git add &lt;file&gt;</code></td><td>변경을 스테이징 영역에 추가</td></tr>
+              <tr><td><code>git commit -m "msg"</code></td><td>스테이징된 변경을 커밋</td></tr>
+              <tr><td><code>git log</code></td><td>커밋 이력 조회</td></tr>
+              <tr><td><code>git diff</code></td><td>변경 내용 비교</td></tr>
+              <tr><td><code>git branch</code></td><td>브랜치 목록</td></tr>
+              <tr><td><code>git switch &lt;branch&gt;</code></td><td>브랜치 전환</td></tr>
+              <tr><td><code>git merge &lt;branch&gt;</code></td><td>브랜치 병합</td></tr>
+              <tr><td><code>git pull</code></td><td>원격 변경 사항 가져와 병합</td></tr>
+              <tr><td><code>git push</code></td><td>로컬 커밋을 원격에 업로드</td></tr>
+              <tr><td><code>git stash</code></td><td>작업 중인 변경을 임시 저장</td></tr>
+              <tr><td><code>git reset --soft HEAD~1</code></td><td>마지막 커밋 취소 (변경 유지)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 실전 팁 -->
+      <section id="tips">
+        <h2>실전 팁</h2>
+        <p class="lead">팀과 혼자 작업할 때 모두 도움이 되는 습관입니다.</p>
+
+        <ul>
+          <li><strong>커밋은 작고 자주</strong> — 한 커밋에 하나의 논리적 변경만 담으세요.</li>
+          <li><strong>의미 있는 커밋 메시지</strong> — "수정"보다 "로그인 폼 유효성 검사 추가"처럼 구체적으로 작성하세요.</li>
+          <li><strong>push 전 pull</strong> — 원격 저장소와 동기화된 상태에서 작업하세요.</li>
+          <li><strong>.gitignore 활용</strong> — 불필요한 파일이 저장소에 올라가지 않도록 미리 설정하세요.</li>
+          <li><strong>main 브랜치 보호</strong> — 직접 push보다 Pull Request로 코드 리뷰 후 병합하는 것이 좋습니다.</li>
+        </ul>
+
+        <div class="callout callout-info">
+          <strong>더 배우고 싶다면</strong>
+          공식 문서 <a href="https://git-scm.com/doc" target="_blank" rel="noopener">git-scm.com/doc</a>와
+          <a href="https://docs.github.com/ko" target="_blank" rel="noopener">GitHub Docs (한국어)</a>를 참고하세요.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Git 가이드 — 순수 HTML로 제작 · GitHub Pages 배포용</p>
+  </footer>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById("menuToggle");
+      var sidebar = document.getElementById("sidebar");
+      var navLinks = sidebar.querySelectorAll("a");
+      var sections = document.querySelectorAll("main section[id]");
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+      var copyBtns = document.querySelectorAll(".copy-btn");
+
+      menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("open");
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          sidebar.classList.remove("open");
+        });
+      });
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+
+          tabBtns.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          tabPanels.forEach(function (panel) {
+            panel.classList.remove("active");
+          });
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById("tab-" + target).classList.add("active");
+        });
+      });
+
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy");
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "복사됨!";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = "복사";
+              btn.classList.remove("copied");
+            }, 2000);
+          });
+        });
+      });
+
+      function updateActiveNav() {
+        var scrollY = window.scrollY + 120;
+        var current = "";
+
+        sections.forEach(function (section) {
+          if (section.offsetTop <= scrollY) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
+</body>
+</html>
